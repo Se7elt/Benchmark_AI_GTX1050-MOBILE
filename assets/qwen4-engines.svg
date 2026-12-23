@@ -2,9 +2,9 @@
 <rect width="1280" height="760" fill="#0b1220"/>
 <rect x="24" y="24" width="1232" height="712" rx="18" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
 <text x="60" y="78" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#f8fafc">Qwen4-35B-A3B: engine comparison</text>
-<text x="60" y="112" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="17" fill="#94a3b8">Decode speed · same model · GTX 1050 4 GB VRAM</text>
+<text x="60" y="112" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="17" fill="#94a3b8">Decode speed · same model · GTX 1050 Mobile 4 GB VRAM</text>
 <rect x="960" y="48" width="260" height="38" rx="19" fill="#172033" stroke="#334155"/>
-<text x="1090.0" y="73" text-anchor="middle" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14" font-weight="600" fill="#cbd5e1">GTX 1050 · 4 GB VRAM</text>
+<text x="1090.0" y="73" text-anchor="middle" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14" font-weight="600" fill="#cbd5e1">GTX 1050 Mobile · 4 GB VRAM</text>
 <line x1="60" y1="136" x2="1220" y2="136" stroke="#1e293b" stroke-width="1.5"/>
 <line x1="410.0" y1="152" x2="410.0" y2="620" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 6"/>
 <text x="410.0" y="640" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#64748b">0</text>

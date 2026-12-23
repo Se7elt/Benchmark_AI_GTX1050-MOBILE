@@ -1,10 +1,12 @@
-# Qwen4-35B-A3B and new Unsloth GGUF models on a 4 GB VRAM laptop
+# Testing 6 models on a GTX 1050 Mobile
 
-Benchmark results and launch settings for `Qwen4-35B-A3B` and five new Unsloth GGUF models on a single laptop GPU: **NVIDIA GeForce GTX 1050 4 GB**, Intel Core i5-7300HQ, 15 GiB RAM, CachyOS Linux.
+Benchmark results and launch settings for **six models** on a single laptop GPU: **NVIDIA GeForce GTX 1050 Mobile 4 GB**, Intel Core i5-7300HQ, 15 GiB RAM, CachyOS Linux.
+
+Models: `Qwen4-35B-A3B` plus five new Unsloth GGUF models — `Qwen3.5-4B`, `Qwen3.5-9B`, `Nemotron-3.5-Bolt-E4B`, `Inkling-2-Mini`, and `Muse-Glimmer-1.5-30B`.
 
 Tested engines: **LM Studio CUDA backend**, **llama.cpp build 13171 (Vulkan)**, **Unsloth Studio**, and **Colibri 2.4.0 (Vulkan)**.
 
-![Decode speed on a 4 GB VRAM laptop: best result per model](assets/summary.png)
+![Testing 6 models on a GTX 1050 Mobile](assets/cover.png)
 
 ## TL;DR
 
@@ -41,7 +43,7 @@ Tested engines: **LM Studio CUDA backend**, **llama.cpp build 13171 (Vulkan)**, 
 | OS / kernel | CachyOS, Linux 7.3.6-3-cachyos |
 | CPU | Intel Core i5-7300HQ, 4 cores / 4 threads |
 | RAM | 15 GiB (+ 15 GiB swap, 15.5 GB zram) |
-| GPU | NVIDIA GeForce GTX 1050, 4 GB VRAM (4096 MiB), driver 580.196.07, CUDA 13.0 |
+| GPU | NVIDIA GeForce GTX 1050 Mobile, 4 GB VRAM (4096 MiB), driver 580.196.07, CUDA 13.0 |
 | iGPU | Intel HD Graphics 630 |
 | Storage | NVMe 512 GB (~250 GB free) |
 | Vulkan | 1.4 |
@@ -263,5 +265,7 @@ COLI_VULKAN=1 COLI_VK_DEV=1 COLI_VK_TIER_HOST=0 COLI_VK_DENSE_HOST=0 OMP_NUM_THR
 - [Full test report](docs/FULL_REPORT.md) — all engine sections, settings and tables in one document.
 - [data/benchmarks.csv](data/benchmarks.csv) — all 45 measured configurations.
 - [data/best.csv](data/best.csv) — best result per model.
+
+![Static chart: decode speed of 6 models on a GTX 1050 Mobile](assets/summary.png)
 
 ![Terminal preview of data/best.csv](assets/terminal-summary.png)
