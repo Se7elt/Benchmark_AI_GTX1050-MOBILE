@@ -6,7 +6,7 @@ Models: `Qwen4-35B-A3B` plus five other Unsloth models — `Qwen3.5-4B`, `Qwen3.
 
 Tested engines: **LM Studio CUDA backend**, **llama.cpp build 13171 (Vulkan)**, **Unsloth Studio**, and **Colibri 2.4.0 (Vulkan)**.
 
-![Testing 6 models on a GTX 1050 Mobile](assets/cover.png)
+![Testing 6 models on a GTX 1050 Mobile](assets/benchmark-cover.png)
 
 ## TL;DR
 
