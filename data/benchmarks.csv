@@ -1,0 +1,46 @@
+model,engine,config,ctx,gpu_offload,mmproj,vram_mib,ram_gib,prefill_tps,decode_tps,notes
+Qwen4-35B-A3B,LM Studio CUDA 2.87.0,6 layers + mmproj,4096,6 layers,yes,3523,,10-16,8.3,VRAM 3.44 GB
+Qwen4-35B-A3B,LM Studio CUDA 2.87.0,8 layers + mmproj,4096,8 layers,yes,4024,,10-16,7.7,VRAM 3.93 GB
+Qwen4-35B-A3B,LM Studio CUDA 2.87.0,"14 layers, no mmproj",4096,14 layers,no,3400,,10-16,8.8,VRAM 3.32 GB
+Qwen4-35B-A3B,LM Studio CUDA 2.87.0,"4 layers, no mmproj",4096,4 layers,no,1044,,10-16,7.5,VRAM 1.02 GB
+Qwen4-35B-A3B,LM Studio CUDA 2.87.0,0 layers (CPU),4096,0 layers,no,,,,4.7,CPU only
+Qwen4-35B-A3B,llama.cpp build 13171 (Vulkan),auto-fit,4096,auto-fit,no,3243,4.7,9.5,9.1,VRAM 3.2 GB
+Qwen4-35B-A3B,Unsloth Studio (llama.cpp 13171 Vulkan),auto-fit + MTP,16384,auto-fit,no,2867,,24.6-36,9.7-10.3,range from logs
+Qwen4-35B-A3B,Colibri 2.4.0 (Vulkan),"dense chain + expert tier, MTP off",4096,40/40 dense on GPU,no,2982,9.1,19,13.7,RSS 9-9.1 GiB
+Qwen4-35B-A3B,Colibri 2.4.0 (Vulkan),"MTP, 2 drafts",4096,40/40 dense on GPU,no,3097,9.1,19,11.5,"acceptance 45-47%, 1.89-1.92 tokens/forward"
+Qwen4-35B-A3B,Colibri 2.4.0 (Vulkan),"MTP, 1 draft",4096,40/40 dense on GPU,no,3033,9.1,19,13.1,"acceptance 57-63%, 1.57-1.63 tokens/forward"
+Qwen4-35B-A3B,Colibri 2.4.0 (Vulkan),"MTP, 2 drafts, ctx 8192",8192,40/40 dense on GPU,no,3044,9.1,19,10.5,acceptance 45-47%
+Qwen3.5-4B,LM Studio CUDA 2.87.0,auto,4096,8/33,no,2929,8.5,10.58,3.59,
+Qwen3.5-4B,LM Studio CUDA 2.87.0,fit512,4096,10/33,no,3369,8.5,11.28,3.88,
+Qwen3.5-4B,LM Studio CUDA 2.87.0,fit512 + mmproj,4096,6/33,yes,3361,8.6,10.66,3.4,
+Qwen3.5-9B,LM Studio CUDA 2.87.0,auto,4096,12/33,no,2949,5.0,10.44,4.85,
+Qwen3.5-9B,LM Studio CUDA 2.87.0,fit512,4096,15/33,no,3483,4.5,11.94,5.22,
+Qwen3.5-9B,LM Studio CUDA 2.87.0,fit512 + mmproj,4096,8/33,yes,3365,5.7,10.08,4.44,
+Nemotron-3.5-Bolt-E4B,LM Studio CUDA 2.87.0,auto,4096,22/43,no,3019,6.0,19.52,7.78,
+Nemotron-3.5-Bolt-E4B,LM Studio CUDA 2.87.0,fit512,4096,26/43,no,3447,5.7,21.71,8.49,
+Inkling-2-Mini,LM Studio CUDA 2.87.0,auto,4096,49/49,no,2993,7.8,9.4,7.17,some experts in RAM
+Inkling-2-Mini,LM Studio CUDA 2.87.0,fit512,4096,49/49,no,3393,8.8,10.05,7.93,some experts in RAM
+Inkling-2-Mini,LM Studio CUDA 2.87.0,fit512 + mmproj,4096,49/49,yes,3463,8.6,9.51,7.47,some experts in RAM
+Qwen3.5-4B,llama.cpp build 13171 (Vulkan),"auto, ctx 4096",4096,9/33,no,3090,8.0,12.58,3.69,
+Qwen3.5-4B,llama.cpp build 13171 (Vulkan),"fit512, ctx 4096",4096,12/33,no,3748,7.3,14.72,4.13,
+Qwen3.5-4B,llama.cpp build 13171 (Vulkan),"fit512, ctx 8192",8192,11/33,no,3604,7.5,12.61,3.8,
+Qwen3.5-9B,llama.cpp build 13171 (Vulkan),"auto, ctx 4096",4096,13/33,no,3085,5.4,11.58,5.0,
+Qwen3.5-9B,llama.cpp build 13171 (Vulkan),"fit512, ctx 4096",4096,16/33,no,3620,5.0,12.21,5.46,
+Qwen3.5-9B,llama.cpp build 13171 (Vulkan),"fit512, ctx 8192",8192,16/33,no,3693,5.1,12.21,5.61,
+Nemotron-3.5-Bolt-E4B,llama.cpp build 13171 (Vulkan),"auto, ctx 4096",4096,24/43,no,3156,6.4,18.5,7.84,
+Nemotron-3.5-Bolt-E4B,llama.cpp build 13171 (Vulkan),"fit512, ctx 4096",4096,29/43,no,3684,5.9,22.03,8.88,
+Nemotron-3.5-Bolt-E4B,llama.cpp build 13171 (Vulkan),"fit512, ctx 8192",8192,29/43,no,3726,5.9,20.94,8.99,
+Nemotron-3.5-Bolt-E4B,llama.cpp build 13171 (Vulkan),auto + draft-dflash,4096,19/43 + draft 6/6,no,3337,6.0,14.71,9.87,"acceptance 64.5%, mean length 2.90"
+Inkling-2-Mini,llama.cpp build 13171 (Vulkan),"auto, ctx 4096",4096,25/25,no,3135,6.7,8.97,7.18,
+Inkling-2-Mini,llama.cpp build 13171 (Vulkan),"fit512, ctx 4096",4096,25/25,no,3697,6.4,9.2,7.44,
+Inkling-2-Mini,llama.cpp build 13171 (Vulkan),"fit512, ctx 8192",8192,25/25,no,3654,6.5,9.27,7.33,
+Inkling-2-Mini,llama.cpp build 13171 (Vulkan),auto + draft-dspark,4096,25/25 + draft,no,3276,7.5,8.77,5.42,"acceptance 51.1%, mean length 2.49"
+Muse-Glimmer-1.5-30B,llama.cpp build 13171 (Vulkan),"auto, ctx 4096",4096,13/53,no,3134,8.2,1.21,1.11,
+Muse-Glimmer-1.5-30B,llama.cpp build 13171 (Vulkan),"fit512, ctx 4096",4096,16/53,no,3719,7.7,1.31,1.19,
+Muse-Glimmer-1.5-30B,llama.cpp build 13171 (Vulkan),"fit512, ctx 8192",8192,16/53,no,3743,7.1,1.31,1.19,
+Muse-Glimmer-1.5-30B,llama.cpp build 13171 (Vulkan),auto + draft-dflash,4096,2/53 + draft,no,3195,10.3,0.93,0.59,"acceptance 59.4%, mean length 2.77"
+Qwen3.5-4B,Colibri 2.4.0 (Vulkan),"dense chain, ctx 4096",4096,12/32 GPU + 20 CPU,no,2972,11.4,,2.17-2.20,
+Qwen3.5-9B,Colibri 2.4.0 (Vulkan),"dense chain, ctx 4096",4096,15/32 GPU + 17 CPU,no,2972,7.5,,3.38-3.40,
+Qwen3.5-9B,Colibri 2.4.0 (Vulkan),"dense chain, ctx 8192",8192,15/32 GPU + 17 CPU,no,3036,7.5,,3.32-3.36,
+Inkling-2-Mini,Colibri 2.4.0 (Vulkan),"expert tier, ctx 4096",4096,699 experts in VRAM,no,3285,8.3,,6.38-6.68,113 slots/layer in RAM; cold start ~49 s
+Inkling-2-Mini,Colibri 2.4.0 (Vulkan),"expert tier, ctx 8192",8192,646 experts in VRAM,no,3282,8.3,,4.4-6.8,107 slots/layer in RAM; unstable

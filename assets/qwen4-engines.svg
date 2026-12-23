@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760">
+<rect width="1280" height="760" fill="#0b1220"/>
+<rect x="24" y="24" width="1232" height="712" rx="18" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+<text x="60" y="78" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#f8fafc">Qwen4-35B-A3B: engine comparison</text>
+<text x="60" y="112" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="17" fill="#94a3b8">Decode speed · same model · GTX 1050 4 GB VRAM</text>
+<rect x="960" y="48" width="260" height="38" rx="19" fill="#172033" stroke="#334155"/>
+<text x="1090.0" y="73" text-anchor="middle" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14" font-weight="600" fill="#cbd5e1">GTX 1050 · 4 GB VRAM</text>
+<line x1="60" y1="136" x2="1220" y2="136" stroke="#1e293b" stroke-width="1.5"/>
+<line x1="410.0" y1="152" x2="410.0" y2="620" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 6"/>
+<text x="410.0" y="640" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#64748b">0</text>
+<line x1="554.0" y1="152" x2="554.0" y2="620" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 6"/>
+<text x="554.0" y="640" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#64748b">3</text>
+<line x1="698.0" y1="152" x2="698.0" y2="620" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 6"/>
+<text x="698.0" y="640" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#64748b">6</text>
+<line x1="842.0" y1="152" x2="842.0" y2="620" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 6"/>
+<text x="842.0" y="640" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#64748b">9</text>
+<line x1="986.0" y1="152" x2="986.0" y2="620" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 6"/>
+<text x="986.0" y="640" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#64748b">12</text>
+<line x1="1130.0" y1="152" x2="1130.0" y2="620" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 6"/>
+<text x="1130.0" y="640" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#64748b">15</text>
+<text x="60" y="197" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#f1f5f9">Colibri 2.4.0 · Vulkan</text>
+<text x="60" y="220" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13.5" fill="#94a3b8">dense chain + expert tier · MTP off · 2,982 MiB VRAM</text>
+<rect x="410" y="178" width="720" height="30" rx="9" fill="#172033"/>
+<rect x="410" y="178" width="657.6" height="30" rx="9" fill="#f59e0b"/>
+<text x="1081.6" y="200" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="700" fill="#f8fafc">13.7<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#94a3b8" dx="5">tok/s</tspan></text>
+<text x="60" y="275" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#f1f5f9">Unsloth Studio · Vulkan</text>
+<text x="60" y="298" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13.5" fill="#94a3b8">auto-fit + MTP · ctx 16384 · 24.6–36 tok/s prefill</text>
+<rect x="410" y="256" width="720" height="30" rx="9" fill="#172033"/>
+<rect x="410" y="256" width="480.0" height="30" rx="9" fill="#34d399"/>
+<text x="904.0" y="278" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="700" fill="#f8fafc">9.7–10.3<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#94a3b8" dx="5">tok/s</tspan></text>
+<text x="60" y="353" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#f1f5f9">llama.cpp 13171 · Vulkan</text>
+<text x="60" y="376" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13.5" fill="#94a3b8">auto-fit · no MTP · 3.2 GB VRAM</text>
+<rect x="410" y="334" width="720" height="30" rx="9" fill="#172033"/>
+<rect x="410" y="334" width="436.8" height="30" rx="9" fill="#22d3ee"/>
+<text x="860.8" y="356" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="700" fill="#f8fafc">9.1<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#94a3b8" dx="5">tok/s</tspan></text>
+<text x="60" y="431" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#f1f5f9">LM Studio · CUDA (14 layers)</text>
+<text x="60" y="454" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13.5" fill="#94a3b8">no mmproj · 3.32 GB VRAM</text>
+<rect x="410" y="412" width="720" height="30" rx="9" fill="#172033"/>
+<rect x="410" y="412" width="422.4" height="30" rx="9" fill="#60a5fa"/>
+<text x="846.4" y="434" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="700" fill="#f8fafc">8.8<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#94a3b8" dx="5">tok/s</tspan></text>
+<text x="60" y="509" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#f1f5f9">LM Studio · CUDA (6 + mmproj)</text>
+<text x="60" y="532" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13.5" fill="#94a3b8">vision enabled · 3.44 GB VRAM</text>
+<rect x="410" y="490" width="720" height="30" rx="9" fill="#172033"/>
+<rect x="410" y="490" width="398.4" height="30" rx="9" fill="#818cf8"/>
+<text x="822.4" y="512" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="700" fill="#f8fafc">8.3<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#94a3b8" dx="5">tok/s</tspan></text>
+<text x="60" y="587" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#f1f5f9">LM Studio · CUDA (CPU only)</text>
+<text x="60" y="610" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13.5" fill="#94a3b8">0 layers · CPU only</text>
+<rect x="410" y="568" width="720" height="30" rx="9" fill="#172033"/>
+<rect x="410" y="568" width="225.6" height="30" rx="9" fill="#94a3b8"/>
+<text x="649.6" y="590" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="700" fill="#f8fafc">4.7<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#94a3b8" dx="5">tok/s</tspan></text>
+<line x1="60" y1="688" x2="1220" y2="688" stroke="#1e293b" stroke-width="1"/>
+<text x="60" y="717" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" fill="#64748b">All numbers are decode speed on the same machine · details in docs/FULL_REPORT.md</text>
+</svg>
