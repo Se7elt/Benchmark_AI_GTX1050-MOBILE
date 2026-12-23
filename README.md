@@ -2,7 +2,7 @@
 
 Benchmark results and launch settings for **six models** on a single laptop GPU: **NVIDIA GeForce GTX 1050 Mobile 4 GB**, Intel Core i5-7300HQ, 15 GiB RAM, CachyOS Linux.
 
-Models: `Qwen4-35B-A3B` plus five new Unsloth GGUF models — `Qwen3.5-4B`, `Qwen3.5-9B`, `Nemotron-3.5-Bolt-E4B`, `Inkling-2-Mini`, and `Muse-Glimmer-1.5-30B`.
+Models: `Qwen4-35B-A3B` plus five other Unsloth models — `Qwen3.5-4B`, `Qwen3.5-9B`, `Nemotron-3.5-Bolt-E4B`, `Inkling-2-Mini`, and `Muse-Glimmer-1.5-30B`.
 
 Tested engines: **LM Studio CUDA backend**, **llama.cpp build 13171 (Vulkan)**, **Unsloth Studio**, and **Colibri 2.4.0 (Vulkan)**.
 
@@ -11,7 +11,7 @@ Tested engines: **LM Studio CUDA backend**, **llama.cpp build 13171 (Vulkan)**, 
 ## TL;DR
 
 - **Qwen4-35B-A3B** (`UD-IQ1_S`, ~21.3 GB): **13.7 tok/s** decode in **Colibri 2.4.0 Vulkan** with MTP off. LM Studio CUDA reaches 8.3–8.8 tok/s, llama.cpp Vulkan 9.1 tok/s, Unsloth Studio 9.7–10.3 tok/s.
-- **New models:** Nemotron-3.5-Bolt-E4B reaches **9.87 tok/s** with `draft-dflash`; Inkling-2-Mini runs at **7.93 tok/s** in LM Studio CUDA (`fit512`, 49/49 layers, some experts in RAM); Qwen3.5-9B and Qwen3.5-4B reach **5.61** and **4.13 tok/s** in llama.cpp Vulkan; Muse-Glimmer-1.5-30B reaches **1.19 tok/s**.
+- **Other Unsloth models:** Nemotron-3.5-Bolt-E4B reaches **9.87 tok/s** with `draft-dflash`; Inkling-2-Mini runs at **7.93 tok/s** in LM Studio CUDA (`fit512`, 49/49 layers, some experts in RAM); Qwen3.5-9B and Qwen3.5-4B reach **5.61** and **4.13 tok/s** in llama.cpp Vulkan; Muse-Glimmer-1.5-30B reaches **1.19 tok/s**.
 - **Colibri 2.4.0** supports Qwen4-35B-A3B, Qwen3.5-4B, Qwen3.5-9B and Inkling-2-Mini. Nemotron-3.5-Bolt-E4B (`gemma4`) and Muse-Glimmer-1.5-30B (`muse-glimmer`) are not supported by this build.
 - **Drafters on this hardware:** `draft-dflash` helps Nemotron (+1.0–2.0 tok/s); `draft-dspark` for Inkling and `draft-dflash` for Muse are slower than decoding without a drafter. MTP in Colibri does not beat MTP off for Qwen4-35B-A3B.
 
@@ -33,7 +33,7 @@ Tested engines: **LM Studio CUDA backend**, **llama.cpp build 13171 (Vulkan)**, 
 - [Test machine](#test-machine)
 - [Method](#method)
 - [Qwen4-35B-A3B](#qwen4-35b-a3b)
-- [New Unsloth GGUF models](#new-unsloth-gguf-models)
+- [Other Unsloth models](#other-unsloth-models)
 - [Data and full report](#data-and-full-report)
 
 ## Test machine
@@ -150,7 +150,7 @@ Measured by slope with `max_tokens=40/120`, `temperature=0`:
 | Colibri (Vulkan) | MTP, 2 drafts | 3097 MiB | 11.5 tok/s |
 | Colibri (Vulkan) | MTP, 2 drafts, ctx 8192 | 3044 MiB | 10.5 tok/s |
 
-## New Unsloth GGUF models
+## Other Unsloth models
 
 | Model | GGUF / quant | Size | Architecture | Layers | Extra |
 |---|---|---:|---|---:|---|
@@ -160,7 +160,7 @@ Measured by slope with `max_tokens=40/120`, `temperature=0`:
 | Inkling-2-Mini | `Inkling-2-Mini-UD-Q2_K_XL.gguf` | 8.51 GiB (9.14 GB) | `inkling2_loop`, 128-expert MoE | 48 | mmproj-F16, dspark-Q8_0 |
 | Muse-Glimmer-1.5-30B | `Muse-Glimmer-1.5-30B-UD-IQ2_XXS.gguf` | 10.00 GiB (10.74 GB) | `muse-glimmer`, dense | 52 | mmproj-BF16, dflash-Q4_K_M |
 
-### LM Studio (CUDA) — new models
+### LM Studio (CUDA) — other models
 
 **Engine:** llama.cpp 2.87.0, CUDA backend (`llama.cpp-linux-x86_64-nvidia-cuda-avx2-2.87.0`, build 1, commit 0980447).
 **Settings:** context 4096, parallel 1, mmap; launched via the bundled LM Studio `llama-server`.
@@ -190,7 +190,7 @@ LD_LIBRARY_PATH=$B:$V $B/llama-server \
 
 Muse-Glimmer-1.5-30B produced no result on this backend.
 
-### llama.cpp build 13171 (Vulkan) — new models
+### llama.cpp build 13171 (Vulkan) — other models
 
 **Engine:** llama.cpp build 13171 (Vulkan, Unsloth fork; the same binary that Unsloth Studio uses).
 **Settings:** option auto-fit, `--device Vulkan1`, `-np 1`, context 4096 or 8192; drafter models were attached with `--spec-type` and `-md`.
@@ -227,7 +227,7 @@ LD_LIBRARY_PATH=$PWD ./llama-server \
 - Inkling, `draft-dspark`: acceptance 51.1%, mean length 2.49; decode 5.42 tok/s vs 7.18–7.44 tok/s without a drafter.
 - Muse, `draft-dflash`: acceptance 59.4%, mean length 2.77; decode 0.59 tok/s vs 1.11–1.19 tok/s without a drafter.
 
-### Colibri 2.4.0 (Vulkan) — new models
+### Colibri 2.4.0 (Vulkan) — other models
 
 **Engine:** Colibri 2.4.0, engines `qwen36` (for `qwen35`) and `inkling` (for `inkling2_loop`), built with `ARCH=native VK=1`.
 **Models:** imported in link mode. Nemotron-3.5-Bolt-E4B (`gemma4`) and Muse-Glimmer-1.5-30B (`muse-glimmer`) are not supported by this build.

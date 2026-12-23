@@ -2,7 +2,7 @@
 <rect width="1280" height="800" fill="#0b1220"/>
 <rect x="24" y="24" width="1232" height="752" rx="18" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
 <text x="60" y="78" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#f8fafc">Decode speed: 6 models on a GTX 1050 Mobile</text>
-<text x="60" y="112" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="17" fill="#94a3b8">Best result per model · Qwen4-35B-A3B + five Unsloth GGUF models · 4 GB VRAM</text>
+<text x="60" y="112" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="17" fill="#94a3b8">Best result per model · Qwen4-35B-A3B + five other Unsloth models · 4 GB VRAM</text>
 <rect x="960" y="48" width="260" height="38" rx="19" fill="#172033" stroke="#334155"/>
 <text x="1090.0" y="73" text-anchor="middle" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14" font-weight="600" fill="#cbd5e1">GTX 1050 Mobile · 4 GB VRAM</text>
 <line x1="60" y1="136" x2="1220" y2="136" stroke="#1e293b" stroke-width="1.5"/>

@@ -39,7 +39,7 @@
 <text x="556" y="86" font-family="DejaVu Sans Mono, monospace" font-size="13" letter-spacing="1.8" fill="#fbbf24">BENCHMARK · 6 MODELS · 4 GB VRAM</text>
 <text x="556" y="156" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="48" font-weight="700" fill="#f8fafc">Testing 6 models</text>
 <text x="556" y="216" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="48" font-weight="700" fill="#f8fafc">on a <tspan fill="#fbbf24">GTX 1050 Mobile</tspan></text>
-<text x="556" y="256" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="15.5" fill="#94a3b8">Qwen4-35B-A3B + five new Unsloth GGUF models · single laptop GPU</text>
+<text x="556" y="256" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="15.5" fill="#94a3b8">Qwen4-35B-A3B + five other Unsloth models · single laptop GPU</text>
 <rect x="556" y="300" width="324" height="66" rx="13" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
 <rect x="556" y="315" width="3" height="36" rx="1.5" fill="#f59e0b"/>
 <text x="574" y="326" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#e2e8f0">Qwen4-35B-A3B</text>

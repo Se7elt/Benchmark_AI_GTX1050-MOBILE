@@ -2,7 +2,7 @@
 
 Date: December 17–18 and 23, 2026
 Main model: `Qwen4-35B-A3B-UD-IQ1_S` (GGUF, 2 shards, ~21.3 GB), `qwen4exp` architecture, 40 layers + MTP head, 3B active MoE.
-Additional models: `Qwen3.5-4B`, `Qwen3.5-9B`, `NVIDIA-Nemotron-3.5-Bolt-E4B`, `Inkling-2-Mini`, `Muse-Glimmer-1.5-30B`.
+Other Unsloth models: `Qwen3.5-4B`, `Qwen3.5-9B`, `NVIDIA-Nemotron-3.5-Bolt-E4B`, `Inkling-2-Mini`, `Muse-Glimmer-1.5-30B`.
 
 ---
 
@@ -120,7 +120,7 @@ Options: `--ctx 8192`, `--effort low`; for the web chat use `web` instead of `se
 
 ---
 
-## 7. New Unsloth models: overview
+## 7. Other Unsloth models: overview
 
 | Model | GGUF / quant | Size | Architecture | Layers | Extra |
 |---|---|---:|---|---:|---|
@@ -134,7 +134,7 @@ Options: `--ctx 8192`, `--effort low`; for the web chat use `web` instead of `se
 
 ---
 
-## 8. LM Studio (CUDA) — new models
+## 8. LM Studio (CUDA) — other models
 
 **Engine:** llama.cpp 2.87.0, CUDA backend (`llama.cpp-linux-x86_64-nvidia-cuda-avx2-2.87.0`, build 1 / commit 0980447).
 **Settings:** context 4096, parallel 1, mmap; launched via the bundled LM Studio `llama-server`.
@@ -164,7 +164,7 @@ LD_LIBRARY_PATH=$B:$V $B/llama-server \
 
 ---
 
-## 9. llama.cpp build 13171 (Vulkan) — new models
+## 9. llama.cpp build 13171 (Vulkan) — other models
 
 **Engine:** llama.cpp build 13171 (Vulkan, Unsloth fork; the same binary that Unsloth Studio uses).
 **Settings:** option auto-fit, `--device Vulkan1`, `-np 1`, context 4096 or 8192; drafter models were attached with `--spec-type` and `-md`.
@@ -203,7 +203,7 @@ LD_LIBRARY_PATH=$PWD ./llama-server \
 
 ---
 
-## 10. Colibri 2.4.0 (Vulkan) — new models
+## 10. Colibri 2.4.0 (Vulkan) — other models
 
 **Engine:** Colibri 2.4.0, engines `qwen36` (for `qwen35`) and `inkling` (for `inkling2_loop`), built with `ARCH=native VK=1`.
 **Models:** imported in link mode; Nemotron (`gemma4`) and Muse (`muse-glimmer`) are not supported by this build.
