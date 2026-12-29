@@ -1,8 +1,8 @@
-# Testing 6 models on a GTX 1050 Mobile: engine settings and benchmark results
+# Testing 9 models on a GTX 1050 Mobile: engine settings and benchmark results
 
-Date: December 17–18 and 23, 2026
+Date: December 17–18, 23, and 29, 2026
 Main model: `Qwen4-35B-A3B-UD-IQ1_S` (GGUF, 2 shards, ~21.3 GB), `qwen4exp` architecture, 40 layers + MTP head, 3B active MoE.
-Other Unsloth models: `Qwen3.5-4B`, `Qwen3.5-9B`, `NVIDIA-Nemotron-3.5-Bolt-E4B`, `Inkling-2-Mini`, `Muse-Glimmer-1.5-30B`.
+Other Unsloth models: `Qwen3.5-4B`, `Qwen3.5-9B`, `NVIDIA-Nemotron-3.5-Bolt-E4B`, `Inkling-2-Mini`, `Muse-Glimmer-1.5-30B`, `Gemma-4-E2B-it`, `Gemma-4-E2B-it-qat`, `Gemma-4-E4B-it`.
 
 ---
 
@@ -129,8 +129,15 @@ Options: `--ctx 8192`, `--effort low`; for the web chat use `web` instead of `se
 | NVIDIA-Nemotron-3.5-Bolt-E4B | `...-UD-Q8_K_XL.gguf` | 7.63 GiB (8.19 GB) | `gemma4`, dense | 42 | dflash-Q8_0 |
 | Inkling-2-Mini | `Inkling-2-Mini-UD-Q2_K_XL.gguf` | 8.51 GiB (9.14 GB) | `inkling2_loop`, 128-expert MoE | 48 | mmproj-F16, dspark-Q8_0 |
 | Muse-Glimmer-1.5-30B | `Muse-Glimmer-1.5-30B-UD-IQ2_XXS.gguf` | 10.00 GiB (10.74 GB) | `muse-glimmer`, dense | 52 | mmproj-BF16, dflash-Q4_K_M |
+| Gemma-4-E2B-it | `gemma-4-E2B-it-UD-Q8_K_XL.gguf` | 4.92 GiB (5.28 GB) | `gemma4`, dense | 35 | mmproj-F16, mtp |
+| Gemma-4-E2B-it-qat | `gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf` | 2.44 GiB (2.62 GB) | `gemma4`, dense | 35 | mmproj-F16, mtp |
+| Gemma-4-E4B-it | `gemma-4-E4B-it-UD-Q8_K_XL.gguf` | 8.11 GiB (8.71 GB) | `gemma4`, dense | 42 | mmproj-F16, mtp |
 
-**Method:** the same prompt (23–29 prompt tokens), `temperature=0`, `max_tokens=40` and `120`; decode is the slope between 40 and 120 tokens (80 extra tokens / time difference). Prefill is taken from the llama.cpp log. VRAM is from `nvidia-smi`, RAM is process RSS. In the tables, `fit512` means auto-fit with a 512 MiB target (`-fitt 512`).
+The GGUF metadata labels Gemma-4-E2B as 4.6B total parameters and Gemma-4-E4B as 7.5B total parameters; both architectures include per-layer embeddings.
+
+**Method:** the same prompt (23–29 prompt tokens; 39 tokens after chat templating), `temperature=0`, `max_tokens=40` and `120`; decode is the slope between 40 and 120 tokens (80 extra tokens / time difference). Prefill is taken from the llama.cpp log. VRAM is from `nvidia-smi`, RAM is process RSS. In the tables, `fit512` means auto-fit with a 512 MiB target (`-fitt 512`).
+
+**Gemma 4 test run:** December 29, 2026, LM Studio CUDA 2.87.0 and llama.cpp build 13729 (Vulkan). Context 4096 unless shown. The three Gemma 4 models have `mmproj-F16` and MTP heads; both were tested separately. Colibri 2.4.0 does not support `gemma4`.
 
 ---
 
@@ -161,12 +168,45 @@ LD_LIBRARY_PATH=$B:$V $B/llama-server \
 | Inkling-2-Mini | fit512 | 49/49 (some experts in RAM) | no | 3393 | 8.8 | 10.05 | **7.93** |
 | Inkling-2-Mini | fit512 | 49/49 (some experts in RAM) | yes | 3463 | 8.6 | 9.51 | 7.47 |
 | Muse-Glimmer-1.5-30B | auto / fit512 | — | no | — | — | — | — |
+| Gemma-4-E2B-it | auto | 36/36 | no | 2869 | 3.2 | 290.84 | 24.50 |
+| Gemma-4-E2B-it | fit512 | 36/36 | no | 2869 | 3.2 | 291.38 | **24.57** |
+| Gemma-4-E2B-it | fit512 | 27/36 | yes | 3539 | 3.6 | 85.91 | 17.90 |
+| Gemma-4-E2B-it-qat | auto | 36/36 | no | 1403 | 1.9 | 460.43 | **42.20** |
+| Gemma-4-E2B-it-qat | fit512 | 36/36 | no | 1403 | 1.9 | 464.77 | 41.52 |
+| Gemma-4-E2B-it-qat | fit512 | 36/36 | yes | 2489 | 1.9 | 507.02 | 41.27 |
+| Gemma-4-E4B-it | auto | 20/43 | no | 3081 | 6.7 | 28.38 | 6.50 |
+| Gemma-4-E4B-it | fit512 | 23/43 | no | 3463 | 6.3 | 31.09 | **6.92** |
+| Gemma-4-E4B-it | fit512 | 15/43 | yes | 3447 | 7.3 | 27.87 | 6.03 |
+
+**Gemma 4 launch commands (best LM Studio rows):**
+
+```bash
+B=~/.lmstudio/extensions/backends/llama.cpp-linux-x86_64-nvidia-cuda-avx2-2.87.0
+V=~/.lmstudio/extensions/backends/vendor/linux-llama-cuda-vendor-v1
+
+LD_LIBRARY_PATH=$B:$V $B/llama-server \
+  -m ~/.cache/huggingface/hub/models--unsloth--gemma-4-E2B-it-qat-GGUF/snapshots/*/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf \
+  -c 4096 -np 1 --host 127.0.0.1 --port 8111 -lv 4
+
+LD_LIBRARY_PATH=$B:$V $B/llama-server \
+  -m ~/.cache/huggingface/hub/models--unsloth--gemma-4-E2B-it-GGUF/snapshots/*/gemma-4-E2B-it-UD-Q8_K_XL.gguf \
+  -c 4096 -np 1 -fitt 512 --host 127.0.0.1 --port 8111 -lv 4
+
+LD_LIBRARY_PATH=$B:$V $B/llama-server \
+  -m ~/.cache/huggingface/hub/models--unsloth--gemma-4-E4B-it-GGUF/snapshots/*/gemma-4-E4B-it-UD-Q8_K_XL.gguf \
+  -c 4096 -np 1 -fitt 512 --host 127.0.0.1 --port 8111 -lv 4
+```
+
+- `auto` rows omit `-fitt 512`.
+- `mmproj` rows add `--mmproj ~/.cache/huggingface/hub/models--unsloth--<repo>/snapshots/*/mmproj-F16.gguf`, where `<repo>` is `gemma-4-E2B-it-GGUF`, `gemma-4-E2B-it-qat-GGUF`, or `gemma-4-E4B-it-GGUF`.
+- With `mmproj`, the Q8 models fit fewer layers on the GPU (E2B 27/36, E4B 15/43); QAT keeps 36/36.
+- In the E2B runs, llama.cpp reports 36/36 layers offloaded while per-layer embedding tensors remain in CPU-mapped buffers: 2.38 + 0.41 GiB for Q8 and 1.26 + 0.22 GiB for QAT.
 
 ---
 
 ## 9. llama.cpp build 13171 (Vulkan) — other models
 
-**Engine:** llama.cpp build 13171 (Vulkan, Unsloth fork; the same binary that Unsloth Studio uses).
+**Engine:** llama.cpp build 13171 (Vulkan, Unsloth fork; the same binary that ships with Unsloth Studio).
 **Settings:** option auto-fit, `--device Vulkan1`, `-np 1`, context 4096 or 8192; drafter models were attached with `--spec-type` and `-md`.
 
 ```bash
@@ -197,16 +237,69 @@ LD_LIBRARY_PATH=$PWD ./llama-server \
 | Muse-Glimmer-1.5-30B | fit512, ctx 8192 | 16/53 | 3743 | 7.1 | 1.31 | **1.19** |
 | Muse-Glimmer-1.5-30B | auto + `draft-dflash` | 2/53 + draft | 3195 | 10.3 | 0.93 | 0.59 |
 
-- Nemotron, `draft-dflash`: acceptance 64.5%, mean length 2.90; decode 9.87 tok/s vs 7.84–8.99 without a drafter.
-- Inkling, `draft-dspark`: acceptance 51.1%, mean length 2.49; decode 5.42 tok/s vs 7.18–7.44 without a drafter.
-- Muse, `draft-dflash`: acceptance 59.4%, mean length 2.77; decode 0.59 tok/s vs 1.11–1.19 without a drafter.
+- Nemotron, `draft-dflash`: acceptance 64.5%, mean length 2.90; decode 9.87 tok/s vs 7.84–8.99 tok/s without a drafter.
+- Inkling, `draft-dspark`: acceptance 51.1%, mean length 2.49; decode 5.42 tok/s vs 7.18–7.44 tok/s without a drafter.
+- Muse, `draft-dflash`: acceptance 59.4%, mean length 2.77; decode 0.59 tok/s vs 1.11–1.19 tok/s without a drafter.
 
 ---
 
-## 10. Colibri 2.4.0 (Vulkan) — other models
+## 10. llama.cpp build 13729 (Vulkan) — Gemma 4
+
+**Engine:** llama.cpp build 13729 (Vulkan, Unsloth fork), commit `e555b548a`; the binary is in `~/.unsloth/llama.cpp/build/bin`.
+**Settings:** auto-fit or `-fitt 512`, `--device Vulkan1`, `-np 1`, context 4096 or 8192; MTP runs add `--spec-type draft-mtp -md <mtp-head.gguf>`.
+
+```bash
+cd ~/.unsloth/llama.cpp/build/bin
+LD_LIBRARY_PATH=$PWD ./llama-server \
+  -m ~/.cache/huggingface/hub/models--unsloth--gemma-4-E2B-it-GGUF/snapshots/*/gemma-4-E2B-it-UD-Q8_K_XL.gguf \
+  --device Vulkan1 -c 4096 -np 1 --host 127.0.0.1 --port 8111 -lv 4
+
+LD_LIBRARY_PATH=$PWD ./llama-server \
+  -m ~/.cache/huggingface/hub/models--unsloth--gemma-4-E2B-it-qat-GGUF/snapshots/*/gemma-4-E2B-it-qat-UD-Q4_K_XL.gguf \
+  --device Vulkan1 -c 8192 -np 1 -fitt 512 --host 127.0.0.1 --port 8111 -lv 4
+
+LD_LIBRARY_PATH=$PWD ./llama-server \
+  -m ~/.cache/huggingface/hub/models--unsloth--gemma-4-E4B-it-GGUF/snapshots/*/gemma-4-E4B-it-UD-Q8_K_XL.gguf \
+  --device Vulkan1 -c 4096 -np 1 -fitt 512 --host 127.0.0.1 --port 8111 -lv 4
+```
+
+MTP example, Gemma-4-E4B-it with `fit512`:
+
+```bash
+LD_LIBRARY_PATH=$PWD ./llama-server \
+  -m ~/.cache/huggingface/hub/models--unsloth--gemma-4-E4B-it-GGUF/snapshots/*/gemma-4-E4B-it-UD-Q8_K_XL.gguf \
+  --device Vulkan1 -c 4096 -np 1 -fitt 512 \
+  --spec-type draft-mtp \
+  -md ~/.cache/huggingface/hub/models--unsloth--gemma-4-E4B-it-GGUF/snapshots/*/mtp-gemma-4-E4B-it.gguf \
+  --host 127.0.0.1 --port 8111 -lv 4
+```
+
+| Model | Configuration | GPU offload | VRAM, MiB | RAM (RSS), GiB | Prefill, tok/s | Decode, tok/s |
+|---|---|---|---:|---:|---:|---:|
+| Gemma-4-E2B-it | auto, ctx 4096 | 36/36 | 2814 | 3.5 | 160.79 | **25.40** |
+| Gemma-4-E2B-it | fit512, ctx 4096 | 36/36 | 2814 | 3.5 | 160.27 | 25.39 |
+| Gemma-4-E2B-it | fit512, ctx 8192 | 36/36 | 2842 | 3.5 | 159.04 | 25.36 |
+| Gemma-4-E2B-it | auto + `draft-mtp` | 36/36 + MTP | 2920 | 3.8 | 159.66 | 23.43 |
+| Gemma-4-E2B-it-qat | auto, ctx 4096 | 36/36 | 1387 | 2.0 | 231.99 | 40.31 |
+| Gemma-4-E2B-it-qat | fit512, ctx 4096 | 36/36 | 1386 | 2.0 | 211.33 | 40.33 |
+| Gemma-4-E2B-it-qat | fit512, ctx 8192 | 36/36 | 1414 | 2.0 | 224.90 | **40.41** |
+| Gemma-4-E2B-it-qat | auto + `draft-mtp` | 36/36 + MTP | 1456 | 2.3 | 231.84 | 30.32 |
+| Gemma-4-E4B-it | auto, ctx 4096 | 22/43 | 3237 | 7.0 | 28.48 | 4.15 |
+| Gemma-4-E4B-it | fit512, ctx 4096 | 26/43 | 3731 | 6.4 | 31.74 | **5.27** |
+| Gemma-4-E4B-it | fit512, ctx 8192 | 25/43 | 3635 | 6.6 | 30.97 | 4.90 |
+| Gemma-4-E4B-it | auto + `draft-mtp` | 21/43 + MTP | 3240 | 7.4 | 28.72 | 5.58 |
+| Gemma-4-E4B-it | fit512 + `draft-mtp` | 25/43 + MTP | 3706 | 6.9 | 31.58 | **6.03** |
+
+- E2B rows: 36/36 layers are reported as offloaded; per-layer embedding tensors are in CPU-mapped buffers (2.38 + 0.41 GiB for Q8; 1.26 + 0.22 GiB for QAT).
+- `draft-mtp` acceptance: E2B Q8 74.8% of drafts, mean accepted length 2.87; E2B QAT 79.8%, mean 3.20; E4B Q8 67.4%, mean 2.46.
+- MTP vs no drafter in llama.cpp: E2B Q8 23.43 vs 25.40, E2B QAT 30.32 vs 40.41, E4B Q8 6.03 vs 5.27. E4B with MTP is still below LM Studio without a drafter (6.92 tok/s).
+
+---
+
+## 11. Colibri 2.4.0 (Vulkan) — other models
 
 **Engine:** Colibri 2.4.0, engines `qwen36` (for `qwen35`) and `inkling` (for `inkling2_loop`), built with `ARCH=native VK=1`.
-**Models:** imported in link mode; Nemotron (`gemma4`) and Muse (`muse-glimmer`) are not supported by this build.
+**Models:** imported in link mode. Nemotron-3.5-Bolt-E4B and all three Gemma 4 models (`gemma4`), plus Muse-Glimmer-1.5-30B (`muse-glimmer`), are not supported by this build. `coli import` rejects `gemma4`.
 **Settings:** `--ram 11 --gpu 1 --ctx 4096` or `8192`; dense Qwen3.5 runs also used `COLI_VK_DENSE_HOST=0` (no host copy of dense weights).
 
 ```bash
@@ -223,21 +316,27 @@ COLI_VULKAN=1 COLI_VK_DEV=1 COLI_VK_TIER_HOST=0 COLI_VK_DENSE_HOST=0 OMP_NUM_THR
 | Qwen3.5-9B | 8192 | 15/32 layers on GPU, 17 on CPU | 3036 | ~7.5 | 3.32–3.36 |
 | Inkling-2-Mini | 4096 | 699 experts in VRAM (1.74 GiB), 113 slots/layer in RAM | 3285 | ~8.3 | 6.38–6.68 |
 | Inkling-2-Mini | 8192 | 646 experts in VRAM (1.71 GiB), 107 slots/layer in RAM | 3282 | ~8.3 | 4.4–6.8 |
-| Nemotron-3.5-Bolt-E4B | — | not supported | — | — | — |
-| Muse-Glimmer-1.5-30B | — | not supported | — | — | — |
+| Nemotron-3.5-Bolt-E4B | — | not supported (`gemma4`) | — | — | — |
+| Muse-Glimmer-1.5-30B | — | not supported (`muse-glimmer`) | — | — | — |
+| Gemma-4-E2B-it | — | not supported (`gemma4`) | — | — | — |
+| Gemma-4-E2B-it-qat | — | not supported (`gemma4`) | — | — | — |
+| Gemma-4-E4B-it | — | not supported (`gemma4`) | — | — | — |
 
 - Inkling: first (cold) request ~49 s; after warmup, decode 6.38–6.68 tok/s (ctx 4096). At ctx 8192 speed is unstable: 4.4–6.8 tok/s.
 - Qwen3.5: the models have no MTP head; decoding runs without drafts.
 
 ---
 
-## 11. Summary across all models
+## 12. Summary across all models
 
 | Model | Best result | VRAM, MiB | Decode, tok/s | Best without draft, tok/s |
 |---|---|---:|---:|---:|
+| Gemma-4-E2B-it-qat | LM Studio CUDA, auto-fit | 1403 | **42.2** | 42.2 |
+| Gemma-4-E2B-it | llama.cpp 13729 Vulkan, auto-fit, ctx 4096 | 2814 | **25.4** | 25.4 |
 | Qwen4-35B-A3B | Colibri, dense chain + expert tier | 2982 | **13.7** | 13.7 |
 | Nemotron-3.5-Bolt-E4B | llama.cpp 13171 Vulkan + `draft-dflash` | 3337 | **9.87** | 8.99 |
 | Inkling-2-Mini | LM Studio CUDA, fit512 | 3393 | **7.93** | 7.93 |
+| Gemma-4-E4B-it | LM Studio CUDA, fit512 | 3463 | **6.92** | 6.92 |
 | Qwen3.5-9B | llama.cpp 13171 Vulkan, fit512, ctx 8192 | 3693 | **5.61** | 5.61 |
 | Qwen3.5-4B | llama.cpp 13171 Vulkan, fit512, ctx 4096 | 3748 | **4.13** | 4.13 |
 | Muse-Glimmer-1.5-30B | llama.cpp 13171 Vulkan, fit512, ctx 8192 | 3743 | **1.19** | 1.19 |
@@ -246,3 +345,7 @@ COLI_VULKAN=1 COLI_VK_DEV=1 COLI_VK_TIER_HOST=0 COLI_VK_DENSE_HOST=0 OMP_NUM_THR
 - Nemotron: `draft-dflash` adds +1.0–2.0 tok/s over the run without a drafter.
 - Inkling: `draft-dspark` is slower (5.42 vs 7.18–7.44 tok/s); Colibri gives 6.4–6.7 tok/s at ctx 4096.
 - Muse-Glimmer: only llama.cpp Vulkan works (1.11–1.19 tok/s); with `draft-dflash` it is slower (0.59 tok/s).
+- Gemma-4-E2B-it-qat: LM Studio CUDA auto-fit gives 42.20 tok/s; llama.cpp 13729 gives 40.41 tok/s; `draft-mtp` is slower (30.32 tok/s).
+- Gemma-4-E2B-it: llama.cpp 13729 auto-fit gives 25.40 tok/s; LM Studio CUDA `fit512` gives 24.57 tok/s; `draft-mtp` is slower (23.43 tok/s); adding `mmproj` in LM Studio lowers decode to 17.90 tok/s.
+- Gemma-4-E4B-it: LM Studio CUDA `fit512` gives 6.92 tok/s; llama.cpp 13729 gives 5.27 tok/s without a drafter and 6.03 tok/s with `draft-mtp`.
+- Colibri 2.4.0: `gemma4` is not supported, so the three Gemma 4 models were benchmarked only with LM Studio CUDA and llama.cpp Vulkan.

@@ -1,7 +1,10 @@
 model,best_engine,decode_tps,vram_mib
+Gemma-4-E2B-it-qat,LM Studio CUDA · auto-fit,42.2,1403
+Gemma-4-E2B-it,llama.cpp 13729 Vulkan · auto-fit · ctx 4096,25.4,2814
 Qwen4-35B-A3B,Colibri 2.4.0 (Vulkan),13.7,2982
 Nemotron-3.5-Bolt-E4B,llama.cpp 13171 + draft-dflash,9.87,3337
 Inkling-2-Mini,LM Studio CUDA · fit512,7.93,3393
+Gemma-4-E4B-it,LM Studio CUDA · fit512,6.92,3463
 Qwen3.5-9B,llama.cpp 13171 Vulkan · fit512 · ctx 8192,5.61,3693
 Qwen3.5-4B,llama.cpp 13171 Vulkan · fit512 · ctx 4096,4.13,3748
 Muse-Glimmer-1.5-30B,llama.cpp 13171 Vulkan · fit512 · ctx 8192,1.19,3743
