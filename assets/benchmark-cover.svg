@@ -44,33 +44,33 @@
 <rect x="556" y="286" width="324" height="66" rx="13" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
 <rect x="556" y="301" width="3" height="36" rx="1.5" fill="#f43f5e"/>
 <text x="574" y="312" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="700" fill="#e2e8f0">Gemma-4-E2B-it-qat</text>
-<text x="862" y="313" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="18.5" font-weight="700" fill="#f43f5e">42.2<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8" dx="4">tok/s</tspan></text>
-<text x="574" y="334" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="10.8" fill="#7f8ea3">LM Studio CUDA · auto-fit</text>
+<text x="862" y="313" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="18.5" font-weight="700" fill="#f43f5e">44.45<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8" dx="4">tok/s</tspan></text>
+<text x="574" y="334" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="10.8" fill="#7f8ea3">Unsloth Studio Vulkan · auto-fit · UD-Q4_K_XL + MTP</text>
 <rect x="900" y="286" width="324" height="66" rx="13" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
 <rect x="900" y="301" width="3" height="36" rx="1.5" fill="#fb923c"/>
 <text x="918" y="312" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="700" fill="#e2e8f0">Gemma-4-E2B-it</text>
 <text x="1206" y="313" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="18.5" font-weight="700" fill="#fb923c">25.4<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8" dx="4">tok/s</tspan></text>
 <text x="918" y="334" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="10.8" fill="#7f8ea3">llama.cpp 13729 Vulkan · auto-fit · ctx 4096</text>
 <rect x="556" y="360" width="324" height="66" rx="13" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
-<rect x="556" y="375" width="3" height="36" rx="1.5" fill="#f59e0b"/>
-<text x="574" y="386" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="700" fill="#e2e8f0">Qwen4-35B-A3B</text>
-<text x="862" y="387" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="18.5" font-weight="700" fill="#f59e0b">13.7<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8" dx="4">tok/s</tspan></text>
-<text x="574" y="408" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="10.8" fill="#7f8ea3">Colibri 2.4.0 · dense chain + expert tier · MTP off</text>
+<rect x="556" y="375" width="3" height="36" rx="1.5" fill="#a3e635"/>
+<text x="574" y="386" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="700" fill="#e2e8f0">Gemma-4-E4B-it</text>
+<text x="862" y="387" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="18.5" font-weight="700" fill="#a3e635">18.04<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8" dx="4">tok/s</tspan></text>
+<text x="574" y="408" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="10.8" fill="#7f8ea3">Unsloth Studio Vulkan · auto-fit · UD-Q4_K_XL</text>
 <rect x="900" y="360" width="324" height="66" rx="13" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
-<rect x="900" y="375" width="3" height="36" rx="1.5" fill="#22d3ee"/>
-<text x="918" y="386" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="700" fill="#e2e8f0">Nemotron-3.5-Bolt-E4B</text>
-<text x="1206" y="387" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="18.5" font-weight="700" fill="#22d3ee">9.87<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8" dx="4">tok/s</tspan></text>
-<text x="918" y="408" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="10.8" fill="#7f8ea3">llama.cpp 13171 Vulkan · draft-dflash · ctx 4096</text>
+<rect x="900" y="375" width="3" height="36" rx="1.5" fill="#f59e0b"/>
+<text x="918" y="386" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="700" fill="#e2e8f0">Qwen4-35B-A3B</text>
+<text x="1206" y="387" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="18.5" font-weight="700" fill="#f59e0b">13.7<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8" dx="4">tok/s</tspan></text>
+<text x="918" y="408" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="10.8" fill="#7f8ea3">Colibri 2.4.0 · dense chain + expert tier · MTP off</text>
 <rect x="556" y="434" width="324" height="66" rx="13" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
-<rect x="556" y="449" width="3" height="36" rx="1.5" fill="#a78bfa"/>
-<text x="574" y="460" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="700" fill="#e2e8f0">Inkling-2-Mini</text>
-<text x="862" y="461" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="18.5" font-weight="700" fill="#a78bfa">7.93<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8" dx="4">tok/s</tspan></text>
-<text x="574" y="482" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="10.8" fill="#7f8ea3">LM Studio CUDA · fit512 · 49/49 layers</text>
+<rect x="556" y="449" width="3" height="36" rx="1.5" fill="#22d3ee"/>
+<text x="574" y="460" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="700" fill="#e2e8f0">Nemotron-3.5-Bolt-E4B</text>
+<text x="862" y="461" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="18.5" font-weight="700" fill="#22d3ee">9.87<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8" dx="4">tok/s</tspan></text>
+<text x="574" y="482" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="10.8" fill="#7f8ea3">llama.cpp 13171 Vulkan · draft-dflash · ctx 4096</text>
 <rect x="900" y="434" width="324" height="66" rx="13" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
-<rect x="900" y="449" width="3" height="36" rx="1.5" fill="#a3e635"/>
-<text x="918" y="460" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="700" fill="#e2e8f0">Gemma-4-E4B-it</text>
-<text x="1206" y="461" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="18.5" font-weight="700" fill="#a3e635">6.92<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8" dx="4">tok/s</tspan></text>
-<text x="918" y="482" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="10.8" fill="#7f8ea3">LM Studio CUDA · fit512</text>
+<rect x="900" y="449" width="3" height="36" rx="1.5" fill="#a78bfa"/>
+<text x="918" y="460" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="700" fill="#e2e8f0">Inkling-2-Mini</text>
+<text x="1206" y="461" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="18.5" font-weight="700" fill="#a78bfa">7.93<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8" dx="4">tok/s</tspan></text>
+<text x="918" y="482" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="10.8" fill="#7f8ea3">LM Studio CUDA · fit512 · 49/49 layers</text>
 <rect x="556" y="508" width="324" height="66" rx="13" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
 <rect x="556" y="523" width="3" height="36" rx="1.5" fill="#34d399"/>
 <text x="574" y="534" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="700" fill="#e2e8f0">Qwen3.5-9B</text>
@@ -87,8 +87,8 @@
 <text x="862" y="609" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="18.5" font-weight="700" fill="#fb7185">1.19<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="10.5" font-weight="400" fill="#94a3b8" dx="4">tok/s</tspan></text>
 <text x="574" y="630" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="10.8" fill="#7f8ea3">llama.cpp 13171 Vulkan · fit512 · ctx 8192</text>
 <rect x="900" y="582" width="324" height="66" rx="13" fill="#0b1220" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="5 5"/>
-<text x="918" y="608" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="700" fill="#cbd5e1">67 measured configurations</text>
-<text x="918" y="630" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="10.8" fill="#7f8ea3">9 models · 4 engines · 22 Gemma 4 runs</text>
+<text x="918" y="608" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="14.5" font-weight="700" fill="#cbd5e1">77 measured configurations</text>
+<text x="918" y="630" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="10.8" fill="#7f8ea3">9 models · 4 engines · 32 Gemma 4 runs</text>
 <line x1="556" y1="684" x2="1224" y2="684" stroke="#1e293b" stroke-width="1.2"/>
 <text x="556" y="710" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#64748b">DECODE SPEED, TOK/S · MAX_TOKENS 40/120 · TEMPERATURE 0 · CACHYOS LINUX</text>
 <text x="270" y="102" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12.5" letter-spacing="2" fill="#94a3b8">ONE LAPTOP · NINE MODELS</text>
@@ -101,30 +101,30 @@
 <text x="414" y="188" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="9" fill="#64748b">TOK/S</text>
 <rect x="134" y="201.0" width="236" height="7" rx="3.5" fill="#172033"/>
 <rect x="134" y="201.0" width="236.0" height="7" rx="3.5" fill="#f43f5e"/>
-<text x="414" y="207.5" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="8.0" fill="#64748b">42.2</text>
+<text x="414" y="207.5" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="8.0" fill="#64748b">44.45</text>
 <rect x="134" y="216.4" width="236" height="7" rx="3.5" fill="#172033"/>
-<rect x="134" y="216.4" width="142.0" height="7" rx="3.5" fill="#fb923c"/>
+<rect x="134" y="216.4" width="134.9" height="7" rx="3.5" fill="#fb923c"/>
 <text x="414" y="222.9" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="8.0" fill="#64748b">25.4</text>
 <rect x="134" y="231.8" width="236" height="7" rx="3.5" fill="#172033"/>
-<rect x="134" y="231.8" width="76.6" height="7" rx="3.5" fill="#f59e0b"/>
-<text x="414" y="238.3" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="8.0" fill="#64748b">13.7</text>
+<rect x="134" y="231.8" width="95.8" height="7" rx="3.5" fill="#a3e635"/>
+<text x="414" y="238.3" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="8.0" fill="#64748b">18.04</text>
 <rect x="134" y="247.2" width="236" height="7" rx="3.5" fill="#172033"/>
-<rect x="134" y="247.2" width="55.2" height="7" rx="3.5" fill="#22d3ee"/>
-<text x="414" y="253.7" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="8.0" fill="#64748b">9.87</text>
+<rect x="134" y="247.2" width="72.7" height="7" rx="3.5" fill="#f59e0b"/>
+<text x="414" y="253.7" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="8.0" fill="#64748b">13.7</text>
 <rect x="134" y="262.6" width="236" height="7" rx="3.5" fill="#172033"/>
-<rect x="134" y="262.6" width="44.3" height="7" rx="3.5" fill="#a78bfa"/>
-<text x="414" y="269.1" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="8.0" fill="#64748b">7.93</text>
+<rect x="134" y="262.6" width="52.4" height="7" rx="3.5" fill="#22d3ee"/>
+<text x="414" y="269.1" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="8.0" fill="#64748b">9.87</text>
 <rect x="134" y="278.0" width="236" height="7" rx="3.5" fill="#172033"/>
-<rect x="134" y="278.0" width="38.7" height="7" rx="3.5" fill="#a3e635"/>
-<text x="414" y="284.5" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="8.0" fill="#64748b">6.92</text>
+<rect x="134" y="278.0" width="42.1" height="7" rx="3.5" fill="#a78bfa"/>
+<text x="414" y="284.5" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="8.0" fill="#64748b">7.93</text>
 <rect x="134" y="293.4" width="236" height="7" rx="3.5" fill="#172033"/>
-<rect x="134" y="293.4" width="31.4" height="7" rx="3.5" fill="#34d399"/>
+<rect x="134" y="293.4" width="29.8" height="7" rx="3.5" fill="#34d399"/>
 <text x="414" y="299.9" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="8.0" fill="#64748b">5.61</text>
 <rect x="134" y="308.8" width="236" height="7" rx="3.5" fill="#172033"/>
-<rect x="134" y="308.8" width="23.1" height="7" rx="3.5" fill="#60a5fa"/>
+<rect x="134" y="308.8" width="21.9" height="7" rx="3.5" fill="#60a5fa"/>
 <text x="414" y="315.3" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="8.0" fill="#64748b">4.13</text>
 <rect x="134" y="324.2" width="236" height="7" rx="3.5" fill="#172033"/>
-<rect x="134" y="324.2" width="6.7" height="7" rx="3.5" fill="#fb7185"/>
+<rect x="134" y="324.2" width="6.3" height="7" rx="3.5" fill="#fb7185"/>
 <text x="414" y="330.7" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="8.0" fill="#64748b">1.19</text>
 <rect x="84" y="360" width="372" height="12" rx="6" fill="#1f2937" stroke="#334155" stroke-width="1.5"/>
 <rect x="52" y="372" width="436" height="16" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>

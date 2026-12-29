@@ -19,35 +19,35 @@
 <line x1="1220.0" y1="150" x2="1220.0" y2="778" stroke="#1e293b" stroke-width="1" stroke-dasharray="4 6"/>
 <text x="1220.0" y="797" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#64748b">50</text>
 <text x="60" y="189" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#f1f5f9">Gemma-4-E2B-it-qat</text>
-<text x="60" y="212" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13.5" fill="#94a3b8">LM Studio CUDA · auto-fit</text>
+<text x="60" y="212" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13.5" fill="#94a3b8">Unsloth Studio Vulkan · auto-fit · UD-Q4_K_XL + MTP</text>
 <rect x="420" y="170" width="800" height="28" rx="9" fill="#172033"/>
-<rect x="420" y="170" width="675.2" height="28" rx="9" fill="#f43f5e"/>
-<text x="1105.2" y="191" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="700" fill="#f8fafc">42.2<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#94a3b8" dx="5">tok/s</tspan></text>
+<rect x="420" y="170" width="711.2" height="28" rx="9" fill="#f43f5e"/>
+<text x="1141.2" y="191" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="700" fill="#f8fafc">44.45<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#94a3b8" dx="5">tok/s</tspan></text>
 <text x="60" y="259" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#f1f5f9">Gemma-4-E2B-it</text>
 <text x="60" y="282" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13.5" fill="#94a3b8">llama.cpp 13729 Vulkan · auto-fit · ctx 4096</text>
 <rect x="420" y="240" width="800" height="28" rx="9" fill="#172033"/>
 <rect x="420" y="240" width="406.4" height="28" rx="9" fill="#fb923c"/>
 <text x="836.4" y="261" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="700" fill="#f8fafc">25.4<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#94a3b8" dx="5">tok/s</tspan></text>
-<text x="60" y="329" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#f1f5f9">Qwen4-35B-A3B</text>
-<text x="60" y="352" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13.5" fill="#94a3b8">Colibri 2.4.0 · dense chain + expert tier · MTP off</text>
+<text x="60" y="329" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#f1f5f9">Gemma-4-E4B-it</text>
+<text x="60" y="352" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13.5" fill="#94a3b8">Unsloth Studio Vulkan · auto-fit · UD-Q4_K_XL</text>
 <rect x="420" y="310" width="800" height="28" rx="9" fill="#172033"/>
-<rect x="420" y="310" width="219.2" height="28" rx="9" fill="#f59e0b"/>
-<text x="649.2" y="331" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="700" fill="#f8fafc">13.7<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#94a3b8" dx="5">tok/s</tspan></text>
-<text x="60" y="399" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#f1f5f9">Nemotron-3.5-Bolt-E4B</text>
-<text x="60" y="422" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13.5" fill="#94a3b8">llama.cpp 13171 Vulkan · draft-dflash · ctx 4096</text>
+<rect x="420" y="310" width="288.6" height="28" rx="9" fill="#a3e635"/>
+<text x="718.6" y="331" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="700" fill="#f8fafc">18.04<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#94a3b8" dx="5">tok/s</tspan></text>
+<text x="60" y="399" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#f1f5f9">Qwen4-35B-A3B</text>
+<text x="60" y="422" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13.5" fill="#94a3b8">Colibri 2.4.0 · dense chain + expert tier · MTP off</text>
 <rect x="420" y="380" width="800" height="28" rx="9" fill="#172033"/>
-<rect x="420" y="380" width="157.9" height="28" rx="9" fill="#22d3ee"/>
-<text x="587.9" y="401" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="700" fill="#f8fafc">9.87<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#94a3b8" dx="5">tok/s</tspan></text>
-<text x="60" y="469" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#f1f5f9">Inkling-2-Mini</text>
-<text x="60" y="492" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13.5" fill="#94a3b8">LM Studio CUDA · fit512 · 49/49 layers</text>
+<rect x="420" y="380" width="219.2" height="28" rx="9" fill="#f59e0b"/>
+<text x="649.2" y="401" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="700" fill="#f8fafc">13.7<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#94a3b8" dx="5">tok/s</tspan></text>
+<text x="60" y="469" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#f1f5f9">Nemotron-3.5-Bolt-E4B</text>
+<text x="60" y="492" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13.5" fill="#94a3b8">llama.cpp 13171 Vulkan · draft-dflash · ctx 4096</text>
 <rect x="420" y="450" width="800" height="28" rx="9" fill="#172033"/>
-<rect x="420" y="450" width="126.9" height="28" rx="9" fill="#a78bfa"/>
-<text x="556.9" y="471" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="700" fill="#f8fafc">7.93<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#94a3b8" dx="5">tok/s</tspan></text>
-<text x="60" y="539" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#f1f5f9">Gemma-4-E4B-it</text>
-<text x="60" y="562" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13.5" fill="#94a3b8">LM Studio CUDA · fit512</text>
+<rect x="420" y="450" width="157.9" height="28" rx="9" fill="#22d3ee"/>
+<text x="587.9" y="471" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="700" fill="#f8fafc">9.87<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#94a3b8" dx="5">tok/s</tspan></text>
+<text x="60" y="539" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#f1f5f9">Inkling-2-Mini</text>
+<text x="60" y="562" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13.5" fill="#94a3b8">LM Studio CUDA · fit512 · 49/49 layers</text>
 <rect x="420" y="520" width="800" height="28" rx="9" fill="#172033"/>
-<rect x="420" y="520" width="110.7" height="28" rx="9" fill="#a3e635"/>
-<text x="540.7" y="541" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="700" fill="#f8fafc">6.92<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#94a3b8" dx="5">tok/s</tspan></text>
+<rect x="420" y="520" width="126.9" height="28" rx="9" fill="#a78bfa"/>
+<text x="556.9" y="541" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="700" fill="#f8fafc">7.93<tspan font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#94a3b8" dx="5">tok/s</tspan></text>
 <text x="60" y="609" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#f1f5f9">Qwen3.5-9B</text>
 <text x="60" y="632" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="13.5" fill="#94a3b8">llama.cpp 13171 Vulkan · fit512 · ctx 8192</text>
 <rect x="420" y="590" width="800" height="28" rx="9" fill="#172033"/>

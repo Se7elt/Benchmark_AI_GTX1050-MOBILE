@@ -39,13 +39,15 @@ Prefill: ~10–16 tok/s.
 
 ---
 
-## 3. Unsloth Studio
+## 3. Unsloth Studio (Vulkan) — Qwen4
 
-**Engine:** llama.cpp build 13171 (Vulkan, Unsloth fork).
+**Engine at the time of this test:** Unsloth Studio with llama.cpp build 13171 (Vulkan, Unsloth fork).
 **Placement:** automatic — dense weights on GPU (~2.7–2.8 GB of model data), MoE experts in host RAM/disk; MTP speculative decoding enabled.
 **Log parameters:** context 16384, n_batch 2048, n_ubatch 1024.
 
 **Results:** decode ~9.7–10.3 tok/s; prefill ~24.6–36 tok/s (from logs).
+
+The current Studio backend on build 13729 is covered for Gemma 4 in section 11.
 
 ---
 
@@ -135,9 +137,9 @@ Options: `--ctx 8192`, `--effort low`; for the web chat use `web` instead of `se
 
 The GGUF metadata labels Gemma-4-E2B as 4.6B total parameters and Gemma-4-E4B as 7.5B total parameters; both architectures include per-layer embeddings.
 
-**Method:** the same prompt (23–29 prompt tokens; 39 tokens after chat templating), `temperature=0`, `max_tokens=40` and `120`; decode is the slope between 40 and 120 tokens (80 extra tokens / time difference). Prefill is taken from the llama.cpp log. VRAM is from `nvidia-smi`, RAM is process RSS. In the tables, `fit512` means auto-fit with a 512 MiB target (`-fitt 512`).
+**Method:** the same prompt (23–29 prompt tokens; 39 tokens after chat templating), `temperature=0`, `max_tokens=40` and `120`; decode is the slope between 40 and 120 tokens (80 extra tokens / time difference). The Unsloth Studio Gemma 4 runs use the same slope with a 55-token prompt. Prefill is taken from the llama.cpp log. VRAM is from `nvidia-smi`, RAM is process RSS. In the tables, `fit512` means auto-fit with a 512 MiB target (`-fitt 512`).
 
-**Gemma 4 test run:** December 29, 2026, LM Studio CUDA 2.87.0 and llama.cpp build 13729 (Vulkan). Context 4096 unless shown. The three Gemma 4 models have `mmproj-F16` and MTP heads; both were tested separately. Colibri 2.4.0 does not support `gemma4`.
+**Gemma 4 test run:** December 29, 2026, LM Studio CUDA 2.87.0, llama.cpp build 13729 (Vulkan), and Unsloth Studio with llama.cpp build 13729 (`b13729-mix-2232914`). Context 4096 unless shown. The three Gemma 4 models have `mmproj-F16` and MTP heads; both were tested separately. Studio's default variant for E2B/E4B is `UD-Q4_K_XL`; `UD-Q8_K_XL` rows were forced for a same-quant comparison. Colibri 2.4.0 does not support `gemma4`.
 
 ---
 
@@ -296,7 +298,43 @@ LD_LIBRARY_PATH=$PWD ./llama-server \
 
 ---
 
-## 11. Colibri 2.4.0 (Vulkan) — other models
+## 11. Unsloth Studio (Vulkan) — Gemma 4
+
+**Engine:** Unsloth Studio, llama.cpp build 13729 (Vulkan, Unsloth fork), installed tag `b13729-mix-2232914`.
+**Settings:** `max_seq_length=4096`, `n_parallel=1`, `gpu_memory_mode=auto`, `disable_vision=true`, `speculative_type=off` or `auto`. Studio launches `llama-server` with `--flash-attn on --no-context-shift -c 4096 -ngl -1 --device Vulkan1 --no-mmproj-auto`; full-offload rows use `--fit off`, while the E4B `UD-Q8_K_XL` rows use `--fit on --fit-ctx 4096 --fit-target 512` (26/43 and 25/43 layers). MTP runs add `--model-draft <mtp-head.gguf> --spec-draft-device Vulkan1 --spec-type draft-mtp --spec-draft-n-max 2`.
+**Placement:** automatic; see GPU offload per row. **Context:** 4096, parallel 1. **Vision/mmproj:** disabled.
+
+Load request used for Gemma-4-E2B-it-qat (Studio API):
+
+```http
+POST http://127.0.0.1:8888/api/inference/load
+Content-Type: application/json
+{"model_path":"unsloth/gemma-4-E2B-it-qat-GGUF","max_seq_length":4096,"n_parallel":1,"speculative_type":"off","disable_vision":true,"gpu_memory_mode":"auto"}
+```
+
+Use `unsloth/gemma-4-E2B-it-GGUF` or `unsloth/gemma-4-E4B-it-GGUF` for the other models, `speculative_type:"auto"` for MTP, and `"gguf_variant":"UD-Q8_K_XL"` to force Q8. Without `gguf_variant`, Studio loads `UD-Q4_K_XL` for E2B and E4B. Generation used `POST /v1/chat/completions`, `temperature=0`, `max_tokens=40` and `120`, `cache_prompt=false`, `stream=false`. Decode is the median slope over two pairs; prefill is taken from the first 55-token prompt in the llama-server log.
+
+| Model | Quant | Mode | GPU offload | VRAM, MiB | RAM (RSS), GiB | Prefill, tok/s | Decode, tok/s |
+|---|---|---|---:|---:|---:|---:|---:|
+| Gemma-4-E2B-it | `UD-Q4_K_XL` | auto-fit | 36/36 | 1662 | 2.35 | 111.06 | 33.17 |
+| Gemma-4-E2B-it | `UD-Q4_K_XL` | auto-fit + MTP | 36/36 | 1765 | 2.56 | 116.09 | 30.12 |
+| Gemma-4-E2B-it | `UD-Q8_K_XL` | auto-fit | 36/36 | 2816 | 3.45 | 104.38 | 25.37 |
+| Gemma-4-E2B-it | `UD-Q8_K_XL` | auto-fit + MTP | 36/36 | 2920 | 3.66 | 121.33 | 24.93 |
+| Gemma-4-E2B-it-qat | `UD-Q4_K_XL` | auto-fit | 36/36 | 1388 | 1.96 | 172.58 | 39.81 |
+| Gemma-4-E2B-it-qat | `UD-Q4_K_XL` | auto-fit + MTP | 36/36 | 1458 | 2.15 | 181.15 | **44.45** |
+| Gemma-4-E4B-it | `UD-Q4_K_XL` | auto-fit | 43/43 | 3306 | 3.02 | 57.77 | **18.04** |
+| Gemma-4-E4B-it | `UD-Q4_K_XL` | auto-fit + MTP | 43/43 | 3413 | 3.25 | 59.62 | 16.64 |
+| Gemma-4-E4B-it | `UD-Q8_K_XL` | auto-fit | 26/43 | 3729 | 6.42 | 33.39 | 5.29 |
+| Gemma-4-E4B-it | `UD-Q8_K_XL` | auto-fit + MTP | 25/43 | 3704 | 6.88 | 33.10 | 5.41 |
+
+- Studio's default variant for E2B/E4B is `UD-Q4_K_XL`; the `UD-Q8_K_XL` rows are forced for a same-quant comparison with LM Studio and llama.cpp. The Q4 rows are not same-quant comparisons against those Q8 results.
+- The E4B `UD-Q8_K_XL` rows switch to `--fit on --fit-target 512`, so only 26/43 layers (no MTP) or 25/43 layers (MTP) fit on the GPU.
+- MTP acceptance in Studio: E2B Q4 65.0% (mean accepted length 2.29), E2B Q8 69.7% (2.38), E2B QAT 67.3% (2.33), E4B Q4 61.3% (2.23), E4B Q8 58.2% (2.16).
+- Studio MTP vs no drafter: E2B Q4 30.12 vs 33.17; E2B Q8 24.93 vs 25.37; E2B QAT 44.45 vs 39.81; E4B Q4 16.64 vs 18.04; E4B Q8 5.41 vs 5.29.
+
+---
+
+## 12. Colibri 2.4.0 (Vulkan) — other models
 
 **Engine:** Colibri 2.4.0, engines `qwen36` (for `qwen35`) and `inkling` (for `inkling2_loop`), built with `ARCH=native VK=1`.
 **Models:** imported in link mode. Nemotron-3.5-Bolt-E4B and all three Gemma 4 models (`gemma4`), plus Muse-Glimmer-1.5-30B (`muse-glimmer`), are not supported by this build. `coli import` rejects `gemma4`.
@@ -327,16 +365,73 @@ COLI_VULKAN=1 COLI_VK_DEV=1 COLI_VK_TIER_HOST=0 COLI_VK_DENSE_HOST=0 OMP_NUM_THR
 
 ---
 
-## 12. Summary across all models
+## 13. Colibri model choice on this machine
+
+### Measured Colibri candidates
+
+The measured `UD-IQ1_S` is the locally imported GGUF; the catalog's own Qwen4 entries are `UD-Q4_K_XL` and GSQ-RCO `IQ3_XXS`.
+
+| Model | Quant | ctx | Placement | VRAM, MiB | RAM, GiB | Decode, tok/s |
+|---|---|---:|---|---:|---:|---:|
+| Qwen4-35B-A3B | `UD-IQ1_S` | 4096 | 40/40 dense on GPU + expert tier, MTP off | 2982 | ~9.1 | **13.7** |
+| Inkling-2-Mini | `UD-Q2_K_XL` | 4096 | 699 experts in VRAM, 113 slots/layer in RAM | 3285 | ~8.3 | 6.38–6.68 |
+| Qwen3.5-9B | `Q6_K` | 4096 | 15/32 layers on GPU, 17 on CPU | 2972 | 7.5 | 3.38–3.40 |
+| Qwen3.5-4B | `BF16` | 4096 | 12/32 layers on GPU, 20 on CPU | 2972 | 11.4 | 2.17–2.20 |
+
+### Complete Colibri 2.4.0 catalog output for this machine
+
+`./start-here.sh --list` printed the 29 entries below. The speed column is Colibri's estimate, not a measurement from this test.
+
+| Model id | Size | Speed / status | Placement / budget |
+|---|---:|---|---|
+| `inkling2-mini-iq2` | 9 GB | ~8.1 tok/s Vulkan | the dense part and 0 GB of experts on the card, 7 GB in RAM |
+| `bonsai-4b` | 1 GB | ~55.4 tok/s Vulkan | every weight on the card (1 of 2 GB) |
+| `qwen3-coder-q3` | 14 GB | ~6.1 tok/s Vulkan | the dense part and 1 GB of experts on the card, 12 GB in RAM |
+| `flint-q3` | 18 GB | ~5.53 tok/s Vulkan | the dense part and 0 GB of experts on the card, 11 GB in RAM, the rest from the disk |
+| `flint` | 25 GB | ~3.24 tok/s Vulkan | the dense part and 0 GB of experts on the card, 11 GB in RAM, the rest from the disk |
+| `bonsai-9b` | 3 GB | ~1.6 tok/s Vulkan | every weight in RAM (3 of 13 GB), the CPU |
+| `qwen3-coder` | 18 GB | ~3.02 tok/s Vulkan | the dense part and 1 GB of experts on the card, 12 GB in RAM, the rest from the disk |
+| `qwen4-35b-iq3` | 38 GB | ~2.13 tok/s Vulkan | the dense part and 10 GB of experts in RAM, the rest from the disk |
+| `qwen38-27b-iq2` | 9 GB | ~1.1 tok/s Vulkan | every weight in RAM (9 of 13 GB), the CPU |
+| `qwen3-coder-30b` | 19 GB | ~2.44 tok/s Vulkan | the dense part and 0 GB of experts on the card, 11 GB in RAM, the rest from the disk |
+| `qwen4-35b` | 37 GB | ~1.35 tok/s Vulkan | the dense part and 10 GB of experts in RAM, the rest from the disk |
+| `qwen36-35b` | 23 GB | ~1.22 tok/s Vulkan | the dense part and 10 GB of experts in RAM, the rest from the disk |
+| `bonsai-27b` | 8 GB | ~0.5 tok/s Vulkan | every weight in RAM (8 of 13 GB), the CPU |
+| `inkling2-mini` | 18 GB | ~0.95 tok/s Vulkan | the dense part and 10 GB of experts in RAM, the rest from the disk |
+| `qwen38-flash-next-iq3` | 88 GB | ~0.71 tok/s Vulkan | the dense part and 4 GB of experts in RAM, the rest from the disk |
+| `qwen38-flash-next-iq2xs` | 80 GB | ~0.73 tok/s Vulkan | the dense part and 4 GB of experts in RAM, the rest from the disk |
+| `deepseek-v4-flash-reap` | 85 GB | ~0.18 tok/s CPU | the dense part and 5 GB of experts in RAM, the rest from the disk |
+| `qwen-image-2.1-turbo` | 32 GB | tight | runs with a small expert cache (needs 12 GB, runs best with 18 GB) |
+| `qwen-image-2.1` | 33 GB | tight | runs with a small expert cache (needs 12 GB, runs best with 18 GB) |
+| `qwen38-27b` | 18 GB | needs-ram | needs 20 GB of RAM (dense part 17 GB plus the expert cache); this machine has 16.6 GB |
+| `deepseek-v4-flash` | 167 GB | needs-ram | its dense part (19 GB) does not fit in RAM |
+| `mimo-v2.6-flash` | 172 GB | needs-ram | needs 32 GB of RAM (dense part 24 GB plus the expert cache); this machine has 16.6 GB |
+| `qwen38-flash-next` | 186 GB | needs-ram | needs 24 GB of RAM (dense part 8 GB plus the expert cache); this machine has 16.6 GB |
+| `glm-5.3` | 419 GB | needs-disk | needs 430 GB free for the download; 239 GB free there |
+| `glm-5.2` | 429 GB | needs-disk | needs 440 GB free for the download; 239 GB free there |
+| `inkling` | 514 GB | needs-ram | needs 120 GB of RAM (dense part 49.4 GB plus the expert cache); this machine has 16.6 GB |
+| `mimo-v2.6-pro` | 564 GB | needs-ram | needs 54 GB of RAM (dense part 32.4 GB plus the expert cache); this machine has 16.6 GB |
+| `kimi-k3` | 1561 GB | needs-ram | needs 32 GB of RAM (dense part 20 GB plus the expert cache); this machine has 16.6 GB |
+| `kimi-k3.1-pro` | 1561 GB | needs-ram | needs 32 GB of RAM (dense part 20.2 GB plus the expert cache); this machine has 16.6 GB |
+
+### Recommendation
+
+**Qwen4-35B-A3B `UD-IQ1_S` in Colibri 2.4.0 with MTP off** is the recommended balance on this machine: **13.7 tok/s**, 2982 MiB VRAM, ~9.1 GiB RSS, ctx 4096. It is the only 35B-class model measured above 10 tok/s on this GPU; the Qwen4-35B-A3B family also has the highest catalog capability rank among models that fit this machine: its catalog entries are rank 41 (`UD-Q4_K_XL`) and 40 (`IQ3_XXS`), versus Inkling-2-Mini 30 (`UD-Q4_K_XL`) and 25 (`UD-IQ2_XXS`), Qwen3-Coder-30B-A3B `UD-Q3_K_XL` 18, and Ternary-Bonsai-2-4B 12. Catalog rank is Colibri's own capability heuristic, not an accuracy score.
+
+No answer-accuracy benchmark was run in this test, and `UD-IQ1_S` is a 1-bit expert quant. The measured fallback is **Inkling-2-Mini `UD-Q2_K_XL`** at 6.4–6.7 tok/s. The higher-precision Qwen4-35B-A3B option in the catalog is **GSQ-RCO `IQ3_XXS`** (3.25 bits/weight, 14 GB of weights, 38 GB download; ISTA-DASLab reports 99.6% of the base model's task average): Colibri estimates ~2.13 tok/s for it on this machine, and it was not measured here. `UD-Q4_K_XL` is estimated at ~1.35 tok/s and was not measured here.
+
+---
+
+## 14. Summary across all models
 
 | Model | Best result | VRAM, MiB | Decode, tok/s | Best without draft, tok/s |
 |---|---|---:|---:|---:|
-| Gemma-4-E2B-it-qat | LM Studio CUDA, auto-fit | 1403 | **42.2** | 42.2 |
-| Gemma-4-E2B-it | llama.cpp 13729 Vulkan, auto-fit, ctx 4096 | 2814 | **25.4** | 25.4 |
-| Qwen4-35B-A3B | Colibri, dense chain + expert tier | 2982 | **13.7** | 13.7 |
+| Gemma-4-E2B-it-qat | Unsloth Studio Vulkan, auto-fit, `UD-Q4_K_XL` + `draft-mtp` (`n-max 2`) | 1458 | **44.45** | 42.20 |
+| Gemma-4-E2B-it | llama.cpp 13729 Vulkan, auto-fit, `UD-Q8_K_XL`, ctx 4096 | 2814 | **25.40** | 25.40 |
+| Gemma-4-E4B-it | Unsloth Studio Vulkan, auto-fit, `UD-Q4_K_XL` | 3306 | **18.04** | 18.04 |
+| Qwen4-35B-A3B | Colibri, dense chain + expert tier, MTP off | 2982 | **13.7** | 13.7 |
 | Nemotron-3.5-Bolt-E4B | llama.cpp 13171 Vulkan + `draft-dflash` | 3337 | **9.87** | 8.99 |
 | Inkling-2-Mini | LM Studio CUDA, fit512 | 3393 | **7.93** | 7.93 |
-| Gemma-4-E4B-it | LM Studio CUDA, fit512 | 3463 | **6.92** | 6.92 |
 | Qwen3.5-9B | llama.cpp 13171 Vulkan, fit512, ctx 8192 | 3693 | **5.61** | 5.61 |
 | Qwen3.5-4B | llama.cpp 13171 Vulkan, fit512, ctx 4096 | 3748 | **4.13** | 4.13 |
 | Muse-Glimmer-1.5-30B | llama.cpp 13171 Vulkan, fit512, ctx 8192 | 3743 | **1.19** | 1.19 |
@@ -345,7 +440,7 @@ COLI_VULKAN=1 COLI_VK_DEV=1 COLI_VK_TIER_HOST=0 COLI_VK_DENSE_HOST=0 OMP_NUM_THR
 - Nemotron: `draft-dflash` adds +1.0–2.0 tok/s over the run without a drafter.
 - Inkling: `draft-dspark` is slower (5.42 vs 7.18–7.44 tok/s); Colibri gives 6.4–6.7 tok/s at ctx 4096.
 - Muse-Glimmer: only llama.cpp Vulkan works (1.11–1.19 tok/s); with `draft-dflash` it is slower (0.59 tok/s).
-- Gemma-4-E2B-it-qat: LM Studio CUDA auto-fit gives 42.20 tok/s; llama.cpp 13729 gives 40.41 tok/s; `draft-mtp` is slower (30.32 tok/s).
-- Gemma-4-E2B-it: llama.cpp 13729 auto-fit gives 25.40 tok/s; LM Studio CUDA `fit512` gives 24.57 tok/s; `draft-mtp` is slower (23.43 tok/s); adding `mmproj` in LM Studio lowers decode to 17.90 tok/s.
-- Gemma-4-E4B-it: LM Studio CUDA `fit512` gives 6.92 tok/s; llama.cpp 13729 gives 5.27 tok/s without a drafter and 6.03 tok/s with `draft-mtp`.
-- Colibri 2.4.0: `gemma4` is not supported, so the three Gemma 4 models were benchmarked only with LM Studio CUDA and llama.cpp Vulkan.
+- Gemma-4-E2B-it-qat: Unsloth Studio with MTP `n-max 2` gives 44.45 tok/s; without a drafter, LM Studio CUDA auto-fit gives 42.20 tok/s, Studio gives 39.81 tok/s, and llama.cpp 13729 gives 40.41 tok/s (its `draft-mtp` gives 30.32 tok/s).
+- Gemma-4-E2B-it: llama.cpp 13729 auto-fit with `UD-Q8_K_XL` gives 25.40 tok/s; Studio with Q8 gives 25.37 tok/s and LM Studio CUDA `fit512` gives 24.57 tok/s. Studio with `UD-Q4_K_XL` gives 33.17 tok/s without MTP and 30.12 tok/s with MTP. Adding `mmproj` in LM Studio lowers Q8 decode to 17.90 tok/s.
+- Gemma-4-E4B-it: Studio auto-fit with `UD-Q4_K_XL` gives 18.04 tok/s (43/43 layers); with MTP it gives 16.64 tok/s. At `UD-Q8_K_XL`, LM Studio CUDA `fit512` gives 6.92 tok/s, Studio gives 5.29 tok/s (5.41 with MTP), and llama.cpp 13729 gives 5.27 tok/s without a drafter and 6.03 tok/s with `draft-mtp`.
+- Colibri 2.4.0: `gemma4` is not supported, so the three Gemma 4 models were benchmarked with LM Studio CUDA, llama.cpp Vulkan, and Unsloth Studio only.
